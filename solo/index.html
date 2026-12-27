@@ -69,7 +69,7 @@ footer a{color:var(--blue)}
 <header class="wrap">
  <p class="eyebrow">Solo travel</p>
  <h1>30 countries.<span>And counting.</span></h1>
- <p class="sub">A solo tour across five continents, with Berlin as home base.</p>
+ <p class="sub">A solo tour across five continents, one country at a time.</p>
 </header>
 <div class="wrap"><div class="hero">
  <figure class="b"><img src="img/lauterbrunnen.jpg" alt="Lauterbrunnen valley, Switzerland"></figure>
@@ -92,7 +92,7 @@ footer a{color:var(--blue)}
 </section>
 <footer><div class="wrap">Solo travel, 2026. &nbsp;<a href="https://qasimmurad.github.io/">qasimmurad.github.io</a></div></footer>
 <script>
-const C=[["de","Germany"],["ch","Switzerland"],["it","Italy"],["al","Albania"],["gr","Greece"],["es","Spain"],["pt","Portugal"],["hu","Hungary"],["sk","Slovakia"],["at","Austria"],["ee","Estonia"],["fi","Finland"],["fr","France"],["be","Belgium"],["nl","Netherlands"],["lu","Luxembourg"],["cz","Czechia"],["pl","Poland"],["lv","Latvia"],["lt","Lithuania"],["dk","Denmark"],["se","Sweden"],["no","Norway"],["jp","Japan"],["th","Thailand"],["my","Malaysia"],["pk","Pakistan"],["us","United States"],["ar","Argentina"],["et","Ethiopia"]];
+const C=[["de","Germany"],["ch","Switzerland"],["it","Italy"],["al","Albania"],["gr","Greece"],["es","Spain"],["pt","Portugal"],["hu","Hungary"],["sk","Slovakia"],["at","Austria"],["ee","Estonia"],["fi","Finland"],["fr","France"],["be","Belgium"],["nl","Netherlands"],["lu","Luxembourg"],["cz","Czechia"],["lv","Latvia"],["lt","Lithuania"],["dk","Denmark"],["jp","Japan"],["tw","Taiwan"],["kr","South Korea"],["th","Thailand"],["my","Malaysia"],["pk","Pakistan"],["us","United States"],["ar","Argentina"],["et","Ethiopia"]];
 const P=[["teufel1","Teufelsberg, Berlin","de"],["murren","Mürren","ch"],["colosseum","Rome","it"],["bovilla1","Bovilla Lake","al"],["athens","Greece","gr"],["cascais","Cascais","pt"],["budapest","Budapest","hu"],["eastside","East Side Gallery, Berlin","de"],["oeschinen","Oeschinen Lake","ch"],["bratislava","Bratislava","sk"],["palermo","Palermo","it"],["aegean","Greece","gr"],["vienna","Vienna","at"],["lights","Festival of Lights, Berlin","de"],["tartu","Tartu","ee"],["tirana","Tirana","al"],["helsinki","Helsinki","fi"],["lisbon","Lisbon","pt"],["vatican","St Peter's Square, Rome","it"],["berlindom","Berlin Cathedral","de"],["shore","Greece","gr"],["bovilla2","Bovilla Lake","al"],["lauterbrunnen","Lauterbrunnen","ch"],["sagrada","Barcelona","es"]];
 const name=Object.fromEntries(C),has=new Set(P.map(p=>p[2])),F=document.getElementById("flags"),G=document.getElementById("grid"),H=document.getElementById("hint");
 C.forEach(([c,n])=>{const b=document.createElement(has.has(c)?"button":"span");b.className="flag"+(has.has(c)?" has":"");b.dataset.c=c;b.innerHTML=`<img src="flags/${c}.svg" alt="" width="26" height="26">${n}${has.has(c)?' <span aria-hidden="true" style="opacity:.45">•</span>':''}`;F.appendChild(b)});

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep the promise</title>
+<meta name="description" content="A product concept for turning more free trials into paying customers.">
+<meta property="og:title" content="You start a free trial. Then what?">
+<meta property="og:description" content="A product concept for turning more free trials into paying customers.">
+<meta property="og:image" content="https://qasimmurad.github.io/keep-the-promise/preview.png">
+<meta property="og:url" content="https://qasimmurad.github.io/keep-the-promise/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#111;--mute:#666;--line:#e6e6e6;--hot:#ff5a2b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:17px/1.5 Geist,-apple-system,"Helvetica Neue",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:500;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}canvas{display:block}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.w{max-width:1080px;margin:auto;padding-inline:max(20px,4vw)}
+.go{width:100%;min-height:54px;border:0;border-radius:27px;background:var(--hot);color:var(--ink);font-weight:500;margin-top:16px;display:grid;place-items:center;flex:none}
+.sc{width:300px;height:600px;border-radius:44px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:30px 24px 24px;text-align:left;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.sc h3{font-size:31px}.sc p{font-size:15px;line-height:1.4}.sc .x{font-size:15px;color:var(--mute)}
+.art{width:300px;height:290px;margin:-30px -24px 24px;flex:none}.sp{flex:1}.sc .ok{font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;margin:-6px 0 12px}.ok::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hot)}
+.big{flex:1;display:grid;place-items:center;font-size:230px;line-height:.8;font-weight:500;letter-spacing:-.06em}.big.t{font-size:52px;line-height:1;letter-spacing:-.04em;text-align:center}
+.bar{display:flex;gap:5px}.bar i{flex:1;height:4px;border-radius:3px;background:var(--line)}.bar i.on{background:var(--hot)}
+.gen{list-style:none;padding:0;margin:20px 0 0;flex:1}.gen li{padding:13px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column}
+.hero .w{width:100%}.hero h1{font-size:clamp(44px,8.6vw,104px);padding-top:clamp(36px,7vw,84px)}
+.hero p{font-size:clamp(18px,2.2vw,23px);line-height:1.4;max-width:25em;margin:22px 0 36px;color:#333}
+.hero canvas{flex:1 1 300px;width:100%;min-height:260px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;font-size:15px;color:var(--mute)}nav button{border:0;background:none;min-height:44px;padding:0}
+</style>
+<section class="hero"><div class="w"><nav><span>By Qasim Murad</span><button id="mo" aria-pressed="false">Pause motion</button></nav>
+<h1>You start a free trial. Then what?</h1><p>A product concept for turning more free trials into paying customers. Scroll to see it.</p></div>
+<canvas data-k="waves" data-g="46" aria-hidden="true"></canvas></section>
+
+<style>
+#story{height:860vh;position:relative}
+.st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.35fr);gap:clamp(24px,6vw,90px);align-items:center;width:100%}
+.cp{position:relative;height:300px}.cp div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .4s}.cp .on{opacity:1;transform:none}
+.cp h2{font-size:clamp(34px,6vw,72px);line-height:1}.cp p{font-size:clamp(16px,1.8vw,19px);margin-top:16px;color:#444;max-width:22em}
+.fr{position:relative;width:calc(300px*var(--k,1));height:calc(600px*var(--k,1))}.fr>div:first-child{transform:scale(var(--k,1));transform-origin:0 0;width:300px}
+#cur{position:absolute;left:0;top:0;width:34px;height:40px;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 5px #0004)}#cur svg{transition:transform .12s;transform-origin:3px 3px;display:block}#cur.dn svg{transform:scale(.8)}
+#cur::before{content:"";position:absolute;left:-23px;top:-23px;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);opacity:0;transform:scale(.3)}#cur.dn::before{opacity:1;transform:none;transition:transform .25s,opacity .1s}
+.fu{padding-block:10px 26px}.fu ol{list-style:none;margin:0;padding:22px 0 0;display:flex;justify-content:space-between;position:relative;font-size:15px;color:var(--mute)}
+.fu ol::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line)}.fu li{flex:1}.fu li:nth-child(2){text-align:center}.fu li:nth-child(3){text-align:right}.fu li.on{color:var(--ink);font-weight:500}
+#dot{position:absolute;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--hot);border:2px solid var(--ink);transition:left .5s,transform .5s,background .3s;padding:0}
+@media(max-width:700px){.in{grid-template-columns:1fr;justify-items:center;align-content:center;gap:12px}.in>span{display:none}.cp{width:100%;height:118px;text-align:center}.cp div{align-items:center}.cp h2{font-size:34px}.cp p{margin-top:8px;font-size:15px;line-height:1.35}.fu ol{font-size:13px}}
+</style>
+<section id="story" aria-label="Maya's story"><div class="st">
+<div class="w in"><div class="cp" id="cp"></div><div class="fr" id="fr"><div id="ph"></div><div id="cur" aria-hidden="true"><svg width="34" height="40" viewBox="0 0 34 40"><path d="M3 3v28l7.6-6.4 5 11.4 5.6-2.5-5-11.2H26z" fill="#111" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></div></div><span></span></div>
+<div class="w fu" style="width:100%"><ol id="fu"><li>Sees the paywall</li><li>Starts a free trial</li><li>Pays</li><span id="dot"></span></ol></div>
+</div></section>
+
+<style>
+.try{padding-block:clamp(40px,4vw,56px) clamp(70px,9vw,120px);text-align:center}.try h2{max-width:13em;margin:auto}.try h2,.end h2{font-size:clamp(36px,6vw,68px)}
+.try>p{margin:16px auto 0;max-width:30em;color:#444}
+.pr{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:28px;padding:2px}.pr .sc{zoom:.72}.pr figure{margin:0;flex:none}figcaption{padding-bottom:14px;font-size:17px;font-weight:500}
+.ar{flex:0 1 110px;height:3px;background:var(--line);position:relative;margin-top:36px;border-radius:3px}.ar::before{content:"";position:absolute;inset:0;background:var(--hot);border-radius:3px;transform:scaleX(1);transform-origin:0}.ar::after{content:"";position:absolute;right:0;top:-6px;width:12px;height:12px;border:solid var(--hot);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.go1 .ar::before{animation:gr .65s ease-in-out both}@keyframes gr{from{transform:scaleX(0)}}
+.go1 #pay,.go2 #next{animation:pop .45s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{transform:scale(.94)}}
+#sw{border:0;border-radius:32px;background:var(--ink);color:#fff;min-height:64px;padding:0 38px;font-size:19px;font-weight:500;margin-top:26px}#sw:active{transform:scale(.97)}
+.end{border-top:1.5px solid var(--ink);padding-block:clamp(56px,8vw,100px)}
+.end{text-align:center}.end h2{max-width:13em;margin:auto}.end>p{margin:34px auto 0;font-size:clamp(20px,2.6vw,28px);line-height:1.3;max-width:22em;letter-spacing:-.02em;text-wrap:balance}.or{font-weight:500;font-size:22px;margin-top:36px;color:var(--mute)}
+footer{font-size:14px;color:var(--mute);padding-bottom:40px}footer a{color:inherit}
+@media(max-width:700px){.pr{gap:8px}.pr .sc{zoom:.5}.ar{flex-basis:24px}figcaption{font-size:14px}.or{font-size:16px}}
+</style>
+<section class="w try"><h2>Now let's extend this idea to any paywall</h2>
+<div class="pr" id="pr"><figure><figcaption>The paywall</figcaption><div class="sc" id="pay"></div></figure><div class="ar" aria-hidden="true"></div><figure><figcaption>After they start the trial</figcaption><div class="sc" id="next" aria-live="polite"></div></figure></div>
+<button id="sw">Try another app</button></section>
+
+<section class="w end"><h2>Does it work? Here's how I'd find out.</h2>
+<div class="pr"><figure><figcaption>Half see this first</figcaption><div class="sc" id="t1"></div></figure><b class="or">or</b><figure><figcaption>Half see this first</figcaption><div class="sc" id="t2"></div></figure></div>
+<p>Same paywall for everyone, then we count who's still paying after the trial.</p></section>
+<footer class="w"><p>I haven't tested this yet. The apps are made up and no payment is real. Signs need checking by a deaf teacher. Trial numbers: <a href="https://www.revenuecat.com/state-of-subscription-apps">RevenueCat, 2026</a>.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const L=[
+ {a:'rings',ex:'Learn to sign your name',hi:'Hi Maya, let\'s sign your name.',n:'We\'ll start with M.',b:'Show me M'},
+ {a:'waves',ex:'Fall asleep faster tonight',hi:'Let\'s get you to sleep.',n:'Lie down and press play.',b:'Play my first story'},
+ {a:'checks',ex:'Run your first 5K',hi:'Let\'s go for your first run.',n:'Ten easy minutes. Walking is fine.',b:'Start my run'},
+ {a:'rings',ex:'Order coffee in sign language',hi:'Let\'s get you that coffee.',n:'First, the sign for coffee.',b:'Show me the sign'}];
+const art=k=>`<canvas class="art" data-k="${k}" aria-hidden="true"></canvas>`,go=t=>`<span class="go">${t}</span>`;
+const V={
+ pay:l=>art(l.a)+`<h3>${l.ex}</h3><p style="margin-top:12px">Free for 3 days, then $39.99 a year.</p><div class="sp"></div>`+go('Start free trial'),
+ home:()=>`<h3>Welcome to Firsthand</h3><p class="x" style="margin-top:10px">Explore all 42 lessons.</p><ul class="gen">${['History of sign','Hand positions','The alphabet','Numbers','Family','Colors'].map(x=>`<li>${x}</li>`).join('')}</ul><p style="text-align:center;text-decoration:underline">Cancel trial</p>`,
+ gone:()=>`<div class="sp"></div><h3>Trial cancelled</h3><p class="x" style="margin-top:10px">You won't be charged.</p><div class="sp"></div>`,
+ hi:l=>art(l.a)+`<p class="ok">Your free trial has started</p><h3>${l.hi}</h3><p style="margin-top:12px">${l.n}</p><div class="sp"></div>`+go(l.b),
+ step:(st,i)=>`<div class="bar">${st.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="big ${st[i][0].length>1?'t':''}">${st[i][0]}</div><p style="font-size:19px;min-height:82px">${st[i][1]}</p>`+go('Got it'),
+ done:l=>art(l.a)+`<h3>That's your name, Maya!</h3><p style="margin-top:12px">We'll remind you before your trial ends.</p><div class="sp"></div>`+go('Try one more'),
+ paid:l=>art(l.a)+`<h3>Good to see you, Maya.</h3><p style="margin-top:12px">You're in for the year.</p><div class="sp"></div><p style="display:flex;justify-content:space-between;border-top:1.5px solid;padding-top:14px;font-size:19px"><span>Paid</span><b style="font-weight:500">$39.99</b></p>`};
+
+const N=L[0],A=['A','Make a fist. Thumb rests against the side.'],ms=[['M','Tuck your thumb under your first three fingers.'],A,['Y','Thumb and little finger out. The rest stay closed.'],A],B=[150,552];
+const S=[
+ {h:'Let\'s say Maya wants to meet her deaf neighbor.',p:'So she tries a sign language app.',v:()=>V.pay(N),c:[[230,330],B],tap:1,f:0},
+ {h:'A lot of apps drop her here.',p:'',v:V.home,c:[[90,180],[210,290],[80,390]],f:1},
+ {h:'She can\'t find what she came for.',p:'',v:V.home,c:[[190,430],[150,562]],tap:1,f:1},
+ {h:'So she cancels.',p:'55% of 3-day trial cancellations happen on day one.',v:V.gone,c:[[260,470]],f:-1},
+ {h:'Let\'s try that again.',p:'',v:()=>V.pay(N),c:[B],tap:1,f:0},
+ {h:'Now her lesson is right there.',p:'It\'s made for her, and it\'s quick.',v:()=>V.hi(N),c:[[200,400],B],tap:1,f:1},
+ {h:'She learns to sign her name.',p:'It only takes a minute.',v:j=>V.step(ms,j),n:4,c:[B],f:1.25},
+ {h:'She got what she came for, right away.',p:'Now she knows what the app can do, and she wants to try more.',v:()=>V.done(N),c:[[235,440]],f:1.6},
+ {h:'So she stays, and pays.',p:'',v:()=>V.paid(N),c:[[250,480]],f:2}];
+$('cp').innerHTML=S.map(x=>`<div><h2>${x.h}</h2>${x.p?`<p>${x.p}</p>`:''}</div>`).join('');
+let last='';
+const fit=()=>{const m=innerWidth<=700,k=cl((innerHeight-(m?250:130))/600,.4,1);$('fr').style.setProperty('--k',k);return k};let K=fit();
+function tick(){const r=$('story').getBoundingClientRect(),u=cl(-r.top/(r.height-innerHeight))*S.length*.9999,i=Math.floor(u),t=u-i,x=S[i],j=x.n?Math.min(x.n-1,Math.floor(t*x.n)):0;
+ if(last!=i+':'+j){last=i+':'+j;$('ph').innerHTML=`<div class="sc">${x.v(j)}</div>`;[...$('cp').children].forEach((e,q)=>e.className=q==i?'on':'');
+  const d=$('dot');d.style.left=(x.f<0?50:x.f*50)+'%';d.style.transform=x.f<0?'scale(1.15)':'';d.style.background=x.f<0?'#fff':'';[...$('fu').children].slice(0,3).forEach((e,q)=>e.className=q==Math.floor(Math.max(0,x.f))&&x.f>=0||(x.f<0&&q==1)?'on':'');$('fu').children[1].textContent=x.f<0?'Leaves':'Starts a free trial'}
+ const pts=[S[i-1]?S[i-1].c.at(-1):[270,120],...x.c],q=cl((t-.06)/.62)*(pts.length-1),a=Math.min(pts.length-2,Math.floor(q)),e=(z=>z*z*(3-2*z))(q-a),P=[0,1].map(d=>pts[a][d]+(pts[a+1][d]-pts[a][d])*e);
+ $('cur').style.transform=`translate(${P[0]*K}px,${P[1]*K}px)`;$('cur').classList.toggle('dn',x.n?(t*x.n%1)>.7:!!x.tap&&t>.74)}
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',()=>{K=fit();tick()});tick();
+
+const D={
+ waves(c,w,h,t,g){for(let y=-g*2;y<h+g*2;y+=g){c.beginPath();const f=x=>y+Math.sin(x/w*5+t+y*.012)*g*.9+Math.sin(x/w*11-t*.7)*g*.35,b=x=>g*(.5+.36*Math.sin(x/w*7-t*.8+y*.02));for(let x=0;x<=w+8;x+=8)c.lineTo(x,f(x));for(let x=w+8;x>=0;x-=8)c.lineTo(x,f(x)+b(x));c.fill()}},
+ rings(c,w,h,t,g){const X=w*(.5+.16*Math.sin(t*.6)),Y=h*(.5+.14*Math.cos(t*.5)),m=Math.hypot(w,h);let i=0;for(let r=Math.ceil(m/g/2)*g*2+(t*g*.35)%(g*2);r>0;r-=g){c.fillStyle=i++%2?'#fff':'#111';c.beginPath();for(let a=0;a<=6.3;a+=.07){const q=r*(1+.13*Math.sin(a*3+t*.7+r*.012));c.lineTo(X+Math.cos(a)*q,Y+Math.sin(a)*q)}c.fill()}},
+ checks(c,w,h,t,g){const ed=(n,s,o)=>{const e=[0];let k=0;while(e.at(-1)<n&&k<200){e.push(e.at(-1)+g*(1+.72*Math.sin(k*s+o)));k++}return e},X=ed(w,.45,t),Y=ed(h,.5,-t*.8);for(let i=0;i<X.length-1;i++)for(let j=i%2;j<Y.length-1;j+=2)c.fillRect(X[i],Y[j],X[i+1]-X[i]+.5,Y[j+1]-Y[j]+.5)}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let T=2,run=!calm,pt=0;
+if(calm)$('mo').textContent='Play motion';
+$('mo').onclick=()=>{run=!run;$('mo').textContent=run?'Pause motion':'Play motion';$('mo').setAttribute('aria-pressed',!run)};
+function loop(n){requestAnimationFrame(loop);if(n-pt<32)return;if(run)T+=Math.min(60,n-pt)*.00055;pt=n;
+ for(const e of document.querySelectorAll('canvas[data-k]')){const r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width||(!run&&e.ok==r.width))continue;const w=e.clientWidth,h=e.clientHeight,d=Math.min(2,devicePixelRatio||1);if(e.width!=Math.round(w*d)||e.height!=Math.round(h*d)){e.width=Math.round(w*d);e.height=Math.round(h*d)}const c=e.getContext('2d');c.setTransform(d,0,0,d,0,0);c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#111';D[e.dataset.k](c,w,h,T,+e.dataset.g||20);e.ok=r.width}}
+requestAnimationFrame(loop);
+
+$('t1').innerHTML=V.home();$('t2').innerHTML=V.hi(N);let at=1,busy=0;const wait=calm?0:650;
+const left=()=>$('pay').innerHTML=V.pay(L[at]),right=()=>$('next').innerHTML=V.hi(L[at]);left();right();
+$('sw').onclick=()=>{if(busy)return;busy=1;at=at%(L.length-1)+1;left();$('pr').className='pr go1';setTimeout(()=>{right();$('pr').className='pr go2';busy=0},wait)};
+}
+</script></body></html>

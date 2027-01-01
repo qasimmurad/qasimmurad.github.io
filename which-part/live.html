@@ -35,8 +35,8 @@ main{max-width:1280px;min-height:100vh;margin:auto;padding:26px 32px;display:gri
 <div id="cam" class="idle"><video id="v" playsinline muted></video><canvas id="sk" width="640" height="480"></canvas><div id="setup"><button id="go">Turn on camera and mic</button></div></div>
 <div class="row"><button id="key" tabindex="-1">Space</button><p id="msg" aria-live="polite">Set up your camera first</p></div>
 <div id="say"></div>
-<div id="intro"><ol><li>Press Space</li><li>Point at a paragraph</li><li>Pinch and say “make this shorter”</li><li>Let go</li></ol><p>You can also say “make this friendlier”, “put this first” or “delete this”.</p><p class="sm">Your video stays on your computer. Chrome may send your voice to Google to turn it into text. This is a prototype, so the rewrites are written in advance. Not made by Wispr. <a href="./">See the idea</a></p></div>
-<p id="help" hidden>R starts over. Z undoes. If the mic misses you, 1 is shorter, 2 is friendlier, 3 puts it first.</p>
+<div id="intro"><ol><li>Press Space once</li><li>Point at a paragraph</li><li>Pinch and say “make this shorter”</li><li>Let go, and it changes</li></ol><p>You can also say “make this friendlier”, “put this first” or “delete this”.</p><p class="sm">Your video stays on your computer. Chrome may send your voice to Google to turn it into text. This is a prototype, so the rewrites are written in advance. Not made by Wispr. <a href="./">See the idea</a></p></div>
+<p id="help" hidden>R starts over. Z undoes. Esc turns it off. If the mic misses you, 1 is shorter, 2 is friendlier, 3 puts it first.</p>
 </section>
 </main><div id="tip"></div>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
@@ -48,7 +48,8 @@ const BASE=[
 {id:'b',t:"So basically what we talked about was that we'd probably launch on Friday, but only if legal has finished reviewing it by then.",s:"We'll launch Friday if legal signs off.",k:"We're so close to launching! If legal signs off, it goes out Friday."},
 {id:'c',t:'I would also need you to send over your logo to me by noon tomorrow at the latest.',s:'Please send your logo by noon tomorrow.',k:'Could you send me your logo by noon tomorrow? Thank you!'}];
 let list=BASE.map(p=>({...p})),past=[],ready=false,on=false,target=null,held=null,settle=0,sayT=0;
-const msg=t=>{$('msg').textContent=t};
+let quiet=0;const msg=(t,stay)=>{if($('msg').textContent!==t)$('msg').textContent=t;quiet=stay===0?0:Date.now()+1800},hint=t=>{if(Date.now()>quiet)msg(t,0)};
+const KNOWN=/\b(undo|go back|delete|remove|get rid|first|top|start|beginning|last|bottom|end|up|above|down|below|short|shorter|shorten|concise|brief|trim|cut|friendly|friendlier|nicer|warmer|kinder)\b/i;
 const bubble=(t,keep)=>{clearTimeout(sayT);$('say').textContent=t?'“'+t+'”':'';$('say').classList.toggle('on',!!t);if(t&&!keep)sayT=setTimeout(()=>$('say').classList.remove('on'),2200)};
 const draw=()=>{$('ps').replaceChildren(...list.map(p=>{const e=document.createElement('p');e.className='p';e.dataset.id=p.id;e.textContent=p.t;return e}));paint()};
 const paint=()=>{for(const e of $('ps').children){e.classList.toggle('held',e.dataset.id===held);e.classList.toggle('lit',!held&&on&&e.dataset.id===target)}};
@@ -70,10 +71,10 @@ function act(raw,id){
  msg("I heard you, but this demo doesn't know that one");
 }
 const nearest=y=>{let b=null,d=1e9;for(const e of $('ps').children){const r=e.getBoundingClientRect(),g=y<r.top?r.top-y:y>r.bottom?y-r.bottom:0;if(g<d){d=g;b=e.dataset.id}}return b};
-function grab(id){if(!id||held)return;clearTimeout(settle);held=id;sp.mark();bubble('');paint();msg(sp.on?'Say what you want':'Holding. Press 1, 2 or 3')}
-function drop(){if(!held)return;const id=held,t0=Date.now();held=null;paint();if(!sp.on)return msg('Point at a paragraph');
+function grab(id){if(!id||held)return;clearTimeout(settle);held=id;sp.mark();bubble('');paint();msg(sp.on?'Now say it, like “make this shorter”':'Holding. Press 1, 2 or 3',0)}
+function drop(){if(!held)return;const id=held,t0=Date.now();held=null;paint();if(!sp.on)return msg('Point at a paragraph',0);
  const wait=()=>{const t=sp.text();if((t&&Date.now()-sp.last>400)||Date.now()-t0>1600){t?act(t,id):msg("Didn't hear you. Pinch until you're done talking")}else settle=setTimeout(wait,80)};settle=setTimeout(wait,120)}
-function power(v,why){if(!ready)return msg('Set up your camera first');on=v;seen=Date.now();clearTimeout(settle);held=null;target=null;pinched=false;count=0;sx=sy=null;trail=[];$('key').classList.toggle('on',v);$('cam').classList.toggle('idle',!v);if(!v){$('tip').style.display='none';bubble('')}paint();msg(why||(v?'Point at a paragraph':'Press Space to start'))}
+function power(v,why){if(!ready)return msg('Set up your camera first');on=v;seen=Date.now();clearTimeout(settle);held=null;target=null;pinched=false;count=0;sx=sy=null;trail=[];$('key').classList.toggle('on',v);$('cam').classList.toggle('idle',!v);if(!v){$('tip').style.display='none';bubble('')}paint();msg(why||(v?'Point at a paragraph':'Press Space to start'),0)}
 
 /* The mic runs after setup, but only words said during a pinch are used. */
 const sp={on:false,want:false,last:0,res:[],from:0,skip:'',old:[],bad:0,
@@ -92,7 +93,7 @@ const g=$('sk').getContext('2d'),tip=$('tip'),gap=(a,b)=>Math.hypot((a.x-b.x)*4/
 let sx=null,sy=null,pinched=false,count=0,seen=0,trail=[],grip={};
 function onHand(res){
  g.clearRect(0,0,640,480);if(!on)return;const h=res.multiHandLandmarks?.[0],now=Date.now();
- if(!h){tip.style.display='none';if(pinched&&now-seen>500){pinched=false;count=0;sp.text()?drop():(held=null,paint())}if(!held&&now-seen>4000)power(false,'Hand down, so it turned off');return}
+ if(!h){tip.style.display='none';if(pinched&&now-seen>500){pinched=false;count=0;sp.text()?drop():(held=null,paint())}if(!held&&now-seen>60000)power(false,'It turned off. Press Space to start again');else if(!held&&now-seen>900){target=null;paint();hint('Raise your hand')}return}
  seen=now;
  for(const[w,c]of[[13,'#fff'],[7,pinched?'#ff5a2b':'#111']]){g.lineWidth=w;g.lineCap='round';g.strokeStyle=c;g.beginPath();for(const[a,b]of LINKS){g.moveTo((1-h[a].x)*640,h[a].y*480);g.lineTo((1-h[b].x)*640,h[b].y*480)}g.stroke()}
  const box=$('mail').getBoundingClientRect(),f=h[8],k=h[5];
@@ -101,7 +102,8 @@ function onHand(res){
  sx=sx===null?x:sx+(x-sx)*.35;sy=sy===null?y:sy+(y-sy)*.35;tip.style.display='block';tip.style.transform=`translate(${sx}px,${sy}px)`;
  const near=gap(h[4],f)/Math.max(gap(h[0],h[9]),.05);count=(pinched?near>.45:near<.27)?count+1:0;
  if(count>1){count=0;pinched=!pinched;tip.classList.toggle('pinch',pinched);if(pinched){grip={x:sx,y:sy,kx:k.x,ky:k.y};grab((trail.find(t=>now-t.at<350)??trail.at(-1))?.id??target)}else drop()}
- else if(!pinched&&(near>.35||!target)){target=nearest(sy);trail.push({id:target,at:now});if(trail.length>20)trail.shift();paint()}
+ else if(pinched){if(!held)hint('Open your fingers');else{const t=sp.text();if(KNOWN.test(t)){hint('Let go');if(now-sp.last>1100){const id=held;held=null;act(t,id);paint()}}}}
+ else if(near>.35||!target){hint(target?'Pinch to grab it':'Point at a paragraph');target=nearest(sy);trail.push({id:target,at:now});if(trail.length>20)trail.shift();paint()}
 }
 $('go').onclick=async()=>{
  const b=$('go');$('side').className='';b.disabled=true;b.textContent='Loading';msg('Allow the camera and mic');let s;
@@ -114,12 +116,13 @@ $('go').onclick=async()=>{
 };
 const quick={1:'Make this shorter',2:'Make this friendlier',3:'Put this first'};
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.repeat&&e.code!=='Space')return;
- if(e.code==='Space'){if(document.activeElement===$('go')&&!ready)return;e.preventDefault();if(e.repeat)return;$('key').classList.add('dn');power(!on)}
+ if(e.code==='Space'){if(document.activeElement===$('go')&&!ready)return;e.preventDefault();if(e.repeat)return;$('key').classList.add('dn');if(!on)power(true);else msg("It's already on. Point at a paragraph")}
+ else if(e.key==='Escape'&&on)power(false)
  else if(e.key.toLowerCase()==='r'){list=BASE.map(p=>({...p}));past=[];held=null;bubble('');draw();msg(on?'Point at a paragraph':ready?'Press Space to start':'Set up your camera first')}
  else if(e.key.toLowerCase()==='z')undo();
  else if(quick[e.key]&&on){const id=held??target;held=null;clearTimeout(settle);act(quick[e.key],id);paint()}});
 addEventListener('keyup',e=>{if(e.code==='Space')$('key').classList.remove('dn')});
-$('key').onclick=()=>{$('key').blur();power(!on)};
+$('key').onclick=()=>{$('key').blur();if(!on)power(true)};
 draw();
 
 const cv=$('wv'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let T=2,pt=0;
